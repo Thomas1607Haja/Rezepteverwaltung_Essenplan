@@ -4,7 +4,7 @@ From version 0.21.0 on, this changelog is in English only. Older entries are in 
 
 ## Unreleased
 
-- **Android app:** the meal plan keeps its scroll position when you come back from choosing a recipe, the recipe view or another tab. Before, it jumped back to today every time – when planning several days far ahead, you had to scroll down again after each dish. It still starts at today when the app opens and on a new day; “Today” jumps back.
+- **App 0.22.1:** the meal plan keeps its scroll position when you come back from choosing a recipe, the recipe view or another tab. Before, it jumped back to today every time – when planning several days far ahead, you had to scroll down again after each dish. It still starts at today when the app opens and on a new day; “Today” jumps back.
 
 ## 0.21.0
 
