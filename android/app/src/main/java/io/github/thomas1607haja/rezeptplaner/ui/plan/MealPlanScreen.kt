@@ -35,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -116,8 +117,20 @@ fun MealPlanScreen(
     var openMenu by remember { mutableStateOf<Long?>(null) }
     val courses = courseTags(snapshot)
 
-    // Beim ersten Anzeigen mit dem heutigen Tag oben beginnen.
-    LaunchedEffect(days.isNotEmpty()) { if (days.isNotEmpty()) listState.scrollToItem(todayIndex) }
+    // Nur beim ersten Anzeigen (und an einem neuen Tag) mit dem heutigen Tag
+    // oben beginnen. Der Plan verlässt die Anzeige, sobald man in die
+    // Rezeptauswahl oder die Kochansicht wechselt; bei der Rückkehr läuft
+    // dieser Effekt erneut. Ohne den Merker sprang die Liste dann jedes Mal
+    // auf heute – lästig, wenn man weit im Voraus Tag für Tag einplant.
+    // rememberSaveable überlebt den Wechsel, ebenso wie die Scrollposition
+    // in rememberLazyListState.
+    var scrolledFor by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(days.isNotEmpty()) {
+        if (days.isNotEmpty() && scrolledFor != today.toString()) {
+            listState.scrollToItem(todayIndex)
+            scrolledFor = today.toString()
+        }
+    }
 
     Column(Modifier.fillMaxSize()) {
         OfflineBanner(sync.log)

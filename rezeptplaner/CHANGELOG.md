@@ -2,6 +2,10 @@
 
 From version 0.21.0 on, this changelog is in English only. Older entries are in English and German or German only.
 
+## Unreleased
+
+- **Android app:** the meal plan keeps its scroll position when you come back from choosing a recipe, the recipe view or another tab. Before, it jumped back to today every time – when planning several days far ahead, you had to scroll down again after each dish. It still starts at today when the app opens and on a new day; “Today” jumps back.
+
 ## 0.21.0
 
 - **Home Assistant links:** Settings → Home Assistant opens the integration in the Marketplace (HACS before Home Assistant 2026.11), starts its setup, or installs Rezeptplaner on another Home Assistant – via my.home-assistant.io. The Android app has the same links under Settings, plus “Share link”.
